@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Forever Best Friend — A Royal Keepsake</title>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#070C1E',
+              900: '#0B132B',
+              800: '#1C2541',
+              700: '#2A365C',
+            },
+            babyblue: {
+              100: '#EDF7FE',
+              200: '#D6EEFF',
+              300: '#A7D8F5',
+              400: '#7AC4F0',
+              500: '#4FA9E3',
+            },
+            pearl: '#F8FAFC',
+            silver: '#E2E8F0',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'twinkle': 'twinkle 4s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'spin-slow': 'spin 24s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.25', transform: 'scale(0.85)' },
+              '50%': { opacity: '1', transform: 'scale(1.15)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 25px rgba(167, 216, 245, 0.35), 0 0 50px rgba(167, 216, 245, 0.15)' },
+              '50%': { boxShadow: '0 0 40px rgba(167, 216, 245, 0.65), 0 0 80px rgba(167, 216, 245, 0.3)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(ellipse at top, #1C2541 0%, #0B132B 55%, #070C1E 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism panels */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(28, 37, 65, 0.55) 0%, rgba(11, 19, 43, 0.72) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(167, 216, 245, 0.22);
+      box-shadow: 0 20px 50px rgba(4, 8, 22, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .glass-pill {
+      background: rgba(167, 216, 245, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(167, 216, 245, 0.3);
+    }
+
+    /* Royal Pearl Frame */
+    .royal-frame {
+      position: relative;
+      border-radius: 2rem;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(167, 216, 245, 0.35), rgba(226, 232, 240, 0.6), rgba(167, 216, 245, 0.25));
+      box-shadow: 0 0 50px rgba(167, 216, 245, 0.3), 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3D Flip Card */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editable highlight when edit mode is active */
+    .edit-active [contenteditable="true"] {
+      outline: 1.5px dashed #A7D8F5;
+      background-color: rgba(167, 216, 245, 0.12);
+      border-radius: 0.5rem;
+      padding: 2px 6px;
+      cursor: text;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070C1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(167, 216, 245, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(167, 216, 245, 0.6);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-babyblue-300 selection:text-midnight-950">
+
+  <!-- Ambient Starfield & Floating Particles Canvas -->
+  <canvas id="celestial-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Floating Top Control Bar -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 py-3 sm:px-8 flex items-center justify-between pointer-events-none">
+    <div class="glass-pill rounded-full px-4 py-2 flex items-center gap-2 pointer-events-auto shadow-lg">
+      <span class="text-babyblue-300 text-sm">✦</span>
+      <span class="font-serif italic text-babyblue-100 text-sm sm:text-base tracking-wide">Royal Keepsake</span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3 pointer-events-auto">
+      <!-- Music Box Audio Toggle -->
+      <button id="music-toggle" type="button" aria-label="Toggle Music Box Melody"
+        class="glass-pill hover:bg-babyblue-300/20 text-babyblue-100 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 transition duration-300 shadow-lg cursor-pointer">
+        <span id="music-icon" class="text-babyblue-300">♪</span>
+        <span id="music-label" class="hidden sm:inline">Play Music Box</span>
+      </button>
+
+      <!-- Customize / Edit Text Mode Toggle -->
+      <button id="edit-toggle" type="button"
+        class="glass-pill hover:bg-babyblue-300/20 text-babyblue-100 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition duration-300 shadow-lg cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-babyblue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+        </svg>
+        <span id="edit-label">Personalize Text</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-500 translate-y-4">
+    <div class="glass-card rounded-full px-6 py-3 flex items-center gap-2.5 border border-babyblue-300/50 shadow-2xl">
+      <span class="text-babyblue-300 text-lg">✨</span>
+      <span id="toast-text" class="text-sm font-medium text-babyblue-100">A wish has been sent to the stars!</span>
+    </div>
+  </div>
+
+  <!-- MAIN STORYBOOK CONTENT -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-24 pb-16 relative">
+      <!-- Decorative Celestial Halo -->
+      <div class="absolute w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-babyblue-300/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-3xl mx-auto space-y-6 reveal visible">
+        <!-- Crown / Tiara Ornament -->
+        <div class="inline-flex flex-col items-center">
+          <svg class="w-12 h-12 sm:w-14 sm:h-14 text-babyblue-300 animate-float-slow drop-shadow-[0_0_15px_rgba(167,216,245,0.65)]" viewBox="0 0 64 64" fill="none">
+            <path d="M10 46L6 20L21 31L32 12L43 31L58 20L54 46H10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="rgba(167,216,245,0.12)"/>
+            <circle cx="32" cy="8" r="2.5" fill="#FFFFFF"/>
+            <circle cx="6" cy="16" r="2" fill="#A7D8F5"/>
+            <circle cx="58" cy="16" r="2" fill="#A7D8F5"/>
+            <path d="M12 52H52" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="36" r="3" fill="#D6EEFF"/>
+          </svg>
+        </div>
+
+        <!-- Editable Name Pill -->
+        <div class="inline-flex items-center gap-2 glass-pill rounded-full px-5 py-2 text-babyblue-200 text-sm sm:text-base tracking-widest uppercase">
+          <span>Dedicated to</span>
+          <span id="friend-name-badge" contenteditable="false" class="font-semibold text-white underline decoration-babyblue-300/60 underline-offset-4">My Forever Best Friend</span>
+          <button onclick="focusNameEdit()" title="Edit her name" class="text-babyblue-300 hover:text-white transition p-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Grand Storybook Headline -->
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold leading-tight tracking-tight text-white drop-shadow-[0_4px_24px_rgba(167,216,245,0.25)]">
+          To the Girl Who Carries <br class="hidden sm:inline" />
+          <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-babyblue-200 via-white to-babyblue-300">
+            Starlight &amp; Grace
+          </span>
+        </h1>
+
+        <p id="hero-subtitle" contenteditable="false" class="max-w-xl mx-auto text-babyblue-100/85 text-base sm:text-lg leading-relaxed font-light">
+          Some friendships are written in passing moments, and others are woven into the stars forever. This little corner of the universe exists solely to remind you how rare, radiant, and irreplaceable you are.
+        </p>
+
+        <!-- Primary Interactive CTA -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="open-keepsake-btn" type="button"
+            class="group relative inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-babyblue-300 via-babyblue-200 to-white text-midnight-950 font-semibold px-8 py-4 text-base shadow-[0_0_35px_rgba(167,216,245,0.5)] hover:shadow-[0_0_55px_rgba(167,216,245,0.85)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+            <span>Open Your Keepsake</span>
+            <span class="text-lg transition-transform duration-300 group-hover:translate-x-1">✦</span>
+          </button>
+
+          <a href="#royal-portrait"
+            class="rounded-full glass-pill hover:bg-white/10 text-babyblue-100 px-7 py-4 text-sm sm:text-base font-medium transition duration-300">
+            See Your Royal Portrait ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Subtle Scroll Indicator -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-babyblue-300/60 text-xs tracking-widest uppercase">
+        <span>Scroll the Storybook</span>
+        <div class="w-px h-8 bg-gradient-to-b from-babyblue-300/60 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- 2. ROYAL PORTRAIT & PHOTO SHOWCASE -->
+    <section id="royal-portrait" class="py-20 sm:py-28 px-4 max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-babyblue-300 font-medium">Chapter I · The Royal Vision</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">A Literal Storybook Princess</h2>
+        <p class="text-babyblue-100/75 text-sm sm:text-base">
+          Every detail—from the baby-blue bell sleeves and beaded waistline to the pearl tiara and effortless smile—looks straight out of an enchanted tale.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Ornate Royal Mirror Frame -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="royal-frame animate-pulse-glow max-w-md w-full">
+            <div class="relative rounded-[1.55rem] overflow-hidden bg-midnight-900 aspect-[3/4] group">
+              <!-- Uploaded Photo Embedded Directly -->
+              <img id="queen-photo"
+                src="Screenshot_20260711_211417_Instagram.jpeg"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x800/1C2541/A7D8F5?text=Your+Royal+Portrait';"
+                alt="Royal Portrait in Baby Blue Gown and Pearl Tiara"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+
+              <!-- Spotlight Overlay for the 4 Moods -->
+              <div id="mood-spotlight-badge"
+                class="absolute bottom-4 inset-x-4 glass-card rounded-2xl p-3.5 text-center transition-all duration-500">
+                <p id="mood-title" class="font-serif italic text-lg sm:text-xl text-babyblue-200 font-semibold">✦ All Four Sides of Magic</p>
+                <p id="mood-caption" class="text-xs sm:text-sm text-babyblue-100/90 mt-0.5">Graceful, joyful, poised, and glowing in baby blue.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Photo Swap Button -->
+          <div class="mt-5 flex items-center gap-3">
+            <label for="photo-upload"
+              class="glass-pill hover:bg-babyblue-300/20 text-babyblue-200 text-xs sm:text-sm px-4 py-2 rounded-full cursor-pointer transition flex items-center gap-2">
+              <svg class="w-4 h-4 text-babyblue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span>Add / Swap Another Photo</span>
+            </label>
+            <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Interactive "4 Moods of a Queen" Selector -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-babyblue-300 font-semibold">Tap to Spotlight Each Frame</span>
+              <span class="text-babyblue-300">♛</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold">The Four Moods of a Queen</h3>
+            <p class="text-sm text-babyblue-100/80 leading-relaxed">
+              Just like the four frames in your photo, you bring four unforgettable energies into my life every single day:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <button type="button" onclick="selectMood(0)" id="mood-btn-0"
+                class="mood-btn text-left p-4 rounded-2xl border border-babyblue-300/40 bg-babyblue-300/15 hover:bg-babyblue-300/25 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif text-lg font-semibold text-white">I. The Grace</span>
+                  <span class="text-babyblue-300 text-sm">🕊️</span>
+                </div>
+                <p class="text-xs text-babyblue-100/80">Soft, serene elegance that calms every room you walk into.</p>
+              </button>
+
+              <button type="button" onclick="selectMood(1)" id="mood-btn-1"
+                class="mood-btn text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-babyblue-300/20 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif text-lg font-semibold text-white">II. The Joy</span>
+                  <span class="text-babyblue-300 text-sm">✨</span>
+                </div>
+                <p class="text-xs text-babyblue-100/80">Your contagious laugh and warm wave that instantly lift my mood.</p>
+              </button>
+
+              <button type="button" onclick="selectMood(2)" id="mood-btn-2"
+                class="mood-btn text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-babyblue-300/20 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif text-lg font-semibold text-white">III. The Poise</span>
+                  <span class="text-babyblue-300 text-sm">🌙</span>
+                </div>
+                <p class="text-xs text-babyblue-100/80">Timeless confidence, main-character energy, and quiet strength.</p>
+              </button>
+
+              <button type="button" onclick="selectMood(3)" id="mood-btn-3"
+                class="mood-btn text-left p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-babyblue-300/20 transition cursor-pointer">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif text-lg font-semibold text-white">IV. The Radiance</span>
+                  <span class="text-babyblue-300 text-sm">💎</span>
+                </div>
+                <p class="text-xs text-babyblue-100/80">In full color—unapologetically playful, dazzling, and one of one.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "WHY YOU'RE UNFORGETTABLE" INTERACTIVE FLIP CARDS -->
+    <section class="py-20 sm:py-28 px-4 max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-babyblue-300 font-medium">Chapter II · Your Constellation</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">Six Reasons You’re Unforgettable</h2>
+        <p class="text-babyblue-100/75 text-sm sm:text-base">
+          Tap any celestial card to reveal what makes you the best friend anyone could ever dream of having.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">💫</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Your Golden Heart</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                You care deeply, listen without judgment, and show up with a kindness that makes everyone around you feel safe and valued.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">👑</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Effortless Beauty</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                Whether dressed like royalty in baby blue or just being your everyday self, your beauty shines brightest from the soul outward.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">🤍</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Unshakable Loyalty</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                Knowing you are in my corner is the greatest comfort in the world. Through highs, lows, and late-night talks, you never waver.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">🦋</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Our Shared Laughter</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                Nobody makes me laugh until my stomach hurts the way you do. Even a two-minute conversation with you turns an ordinary day golden.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">🌙</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Quiet Strength</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                You handle life’s storms with a poise and resilience that inspires me endlessly. You are softer than silk and stronger than steel.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="perspective-1000 h-64 cursor-pointer" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            <div class="backface-hidden absolute inset-0 glass-card rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-babyblue-300/25 hover:border-babyblue-300/60 transition">
+              <span class="text-3xl mb-3">✨</span>
+              <h3 class="font-serif text-2xl font-semibold text-white">Irreplaceable Soul</h3>
+              <span class="mt-3 text-xs uppercase tracking-widest text-babyblue-300">Tap to Reveal ✦</span>
+            </div>
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl p-7 flex flex-col items-center justify-center text-center bg-gradient-to-br from-babyblue-300/25 to-midnight-800/95 border border-babyblue-300/50">
+              <p contenteditable="false" class="text-sm sm:text-base text-babyblue-100 leading-relaxed">
+                In a world of billions, there will never be another you. Having you as my best friend is a blessing I will cherish for life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HEARTFELT WAX-SEALED LETTER -->
+    <section class="py-20 sm:py-28 px-4 max-w-4xl mx-auto reveal">
+      <div class="text-center max-w-xl mx-auto mb-12 space-y-3">
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-babyblue-300 font-medium">Chapter III · Written From the Heart</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">A Letter You Can Keep Forever</h2>
+      </div>
+
+      <!-- Envelope Container -->
+      <div id="envelope-wrapper" class="glass-card rounded-[2rem] p-8 sm:p-12 text-center relative overflow-hidden transition-all duration-700">
+        <!-- Closed Wax Seal View -->
+        <div id="envelope-closed" class="py-10 flex flex-col items-center justify-center space-y-6">
+          <p class="font-serif italic text-xl sm:text-2xl text-babyblue-200 max-w-md">
+            “Sealed with starlight and gratitude—tap the royal crest below to break the wax seal.”
+          </p>
+
+          <!-- Interactive Wax Seal Button -->
+          <button id="break-seal-btn" type="button"
+            class="group relative w-24 h-24 rounded-full bg-gradient-to-br from-babyblue-200 via-babyblue-400 to-babyblue-500 text-midnight-950 shadow-[0_0_40px_rgba(167,216,245,0.65)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer">
+            <div class="w-20 h-20 rounded-full border-2 border-midnight-950/30 flex flex-col items-center justify-center">
+              <span class="font-serif text-2xl font-bold">♛</span>
+              <span class="text-[10px] uppercase tracking-widest font-bold">Open</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Opened Letter Content -->
+        <div id="letter-content" class="hidden text-left space-y-6 animate-[fadeIn_0.8s_ease-out]">
+          <div class="flex items-center justify-between border-b border-babyblue-300/20 pb-4">
+            <span class="font-serif italic text-xl sm:text-2xl text-babyblue-200">Dearest Best Friend,</span>
+            <span class="text-xs uppercase tracking-widest text-babyblue-300/80">Forever &amp; Always</span>
+          </div>
+
+          <div id="letter-body" contenteditable="false" class="space-y-4 text-babyblue-100/90 text-base sm:text-lg leading-relaxed font-light">
+            <p>
+              I wanted to make something for you that wouldn’t fade like a story post or get lost in a camera roll—something you can open whenever you want to be reminded of just how deeply you are appreciated.
+            </p>
+            <p>
+              When I look at you in that baby-blue gown, shining with so much natural grace and joy, all I see is someone who deserves every single good thing this world has to offer. You bring warmth into cold days, laughter into heavy moments, and a loyalty that is genuinely once in a lifetime.
+            </p>
+            <p>
+              No matter where life takes us, how busy the years get, or how much the world changes, please never forget this: you will always have a best friend cheering the loudest for your happiness, protecting your peace, and thanking the stars that our paths crossed.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-babyblue-300/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-babyblue-300">With all my love,</p>
+              <p id="letter-signature" contenteditable="false" class="font-serif italic text-2xl text-white mt-0.5">Your Best Friend Forever 🤍</p>
+            </div>
+            <button type="button" onclick="triggerLoveBurst()"
+              class="self-start sm:self-auto glass-pill hover:bg-babyblue-300/25 text-babyblue-100 text-xs sm:text-sm px-5 py-2.5 rounded-full transition cursor-pointer">
+              Send Starlight to This Letter ✨
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE "OPEN WHEN..." MEMORY CAPSULE -->
+    <section class="py-20 sm:py-28 px-4 max-w-6xl mx-auto reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-babyblue-300 font-medium">Chapter IV · Time Capsule</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white">“Open When…” Envelopes</h2>
+        <p class="text-babyblue-100/75 text-sm sm:text-base">
+          Little pockets of comfort saved for the exact moments you need them most.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <button type="button" onclick="openWhenModal(0)"
+          class="glass-card group rounded-3xl p-7 text-left hover:border-babyblue-300/60 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-babyblue-300/15 text-babyblue-200 text-xs font-medium">Envelope 01</span>
+            <span class="text-xl group-hover:scale-125 transition-transform">💌</span>
+          </div>
+          <h3 class="font-serif text-2xl text-white font-semibold">Open when you need a smile</h3>
+          <p class="text-xs sm:text-sm text-babyblue-100/70 mt-2">Tap to unseal a pocket-sized burst of pure joy.</p>
+        </button>
+
+        <button type="button" onclick="openWhenModal(1)"
+          class="glass-card group rounded-3xl p-7 text-left hover:border-babyblue-300/60 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-babyblue-300/15 text-babyblue-200 text-xs font-medium">Envelope 02</span>
+            <span class="text-xl group-hover:scale-125 transition-transform">👑</span>
+          </div>
+          <h3 class="font-serif text-2xl text-white font-semibold">Open when you forget how amazing you are</h3>
+          <p class="text-xs sm:text-sm text-babyblue-100/70 mt-2">Tap for an immediate royal reality check.</p>
+        </button>
+
+        <button type="button" onclick="openWhenModal(2)"
+          class="glass-card group rounded-3xl p-7 text-left hover:border-babyblue-300/60 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-babyblue-300/15 text-babyblue-200 text-xs font-medium">Envelope 03</span>
+            <span class="text-xl group-hover:scale-125 transition-transform">🌙</span>
+          </div>
+          <h3 class="font-serif text-2xl text-white font-semibold">Open when you miss me</h3>
+          <p class="text-xs sm:text-sm text-babyblue-100/70 mt-2">Tap to feel like we’re right next to each other again.</p>
+        </button>
+
+        <button type="button" onclick="openWhenModal(3)"
+          class="glass-card group rounded-3xl p-7 text-left hover:border-babyblue-300/60 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-babyblue-300/15 text-babyblue-200 text-xs font-medium">Envelope 04</span>
+            <span class="text-xl group-hover:scale-125 transition-transform">✨</span>
+          </div>
+          <h3 class="font-serif text-2xl text-white font-semibold">Open when you’re having a tough day</h3>
+          <p class="text-xs sm:text-sm text-babyblue-100/70 mt-2">Tap to wrap yourself in calm, baby-blue peace.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. "OUR FRIENDSHIP JAR" & WISH GENERATOR -->
+    <section class="py-20 sm:py-28 px-4 max-w-4xl mx-auto reveal">
+      <div class="glass-card rounded-[2.25rem] p-8 sm:p-14 text-center relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-babyblue-300/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-babyblue-400/10 blur-3xl pointer-events-none"></div>
+
+        <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-babyblue-300 font-medium">Chapter V · Endless Wishes</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">The Starlight Friendship Jar</h2>
+        <p class="text-babyblue-100/80 text-sm sm:text-base max-w-lg mx-auto mt-3">
+          Pull a glowing note from the jar whenever you want a sweet reminder, or flood your screen with all the love you deserve.
+        </p>
+
+        <!-- Glowing Jar Display -->
+        <div class="my-10 flex flex-col items-center">
+          <div class="relative w-32 h-36 rounded-b-3xl rounded-t-xl border-2 border-babyblue-300/60 bg-gradient-to-b from-babyblue-200/10 to-babyblue-300/25 shadow-[0_0_40px_rgba(167,216,245,0.3)] flex items-center justify-center animate-float-slow">
+            <!-- Jar Lid -->
+            <div class="absolute -top-3 w-24 h-3.5 rounded-full bg-gradient-to-r from-babyblue-200 via-white to-babyblue-300 shadow"></div>
+            <!-- Floating Stars Inside Jar -->
+            <span class="text-3xl animate-pulse">✨</span>
+            <span class="absolute top-5 left-5 text-xs text-babyblue-200">✦</span>
+            <span class="absolute bottom-6 right-5 text-sm text-white">🤍</span>
+            <span class="absolute bottom-5 left-6 text-xs text-babyblue-300">✦</span>
+          </div>
+
+          <!-- Pulled Note Card -->
+          <div id="jar-note-box" class="mt-8 max-w-lg w-full glass-pill rounded-2xl p-6 min-h-[110px] flex items-center justify-center transition-all duration-500">
+            <p id="jar-note-text" class="font-serif italic text-xl sm:text-2xl text-babyblue-100">
+              “Tap ‘Pull a Starlight Note’ below to open your first wish…”
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="pull-note-btn" type="button"
+            class="w-full sm:w-auto rounded-full bg-white text-midnight-950 font-semibold px-7 py-3.5 text-sm sm:text-base shadow-[0_0_25px_rgba(255,255,255,0.4)] hover:bg-babyblue-100 transition cursor-pointer">
+            Pull a Starlight Note ✦
+          </button>
+
+          <button id="send-love-btn" type="button"
+            class="w-full sm:w-auto rounded-full bg-gradient-to-r from-babyblue-400 to-babyblue-300 text-midnight-950 font-semibold px-7 py-3.5 text-sm sm:text-base shadow-[0_0_30px_rgba(167,216,245,0.5)] hover:brightness-105 transition cursor-pointer">
+            Send Her All The Love 🩵
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-4 text-center text-babyblue-200/60 text-xs sm:text-sm space-y-2">
+      <p class="font-serif italic text-base sm:text-lg text-babyblue-200/90">
+        “In every lifetime, in every universe, I’d still pick you as my best friend.”
+      </p>
+      <p>Crafted with endless starlight &amp; baby-blue magic ✦</p>
+    </footer>
+  </main>
+
+  <!-- "OPEN WHEN..." MODAL DIALOG -->
+  <div id="open-when-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-midnight-950/80 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-7 sm:p-9 relative border border-babyblue-300/45 shadow-2xl transform transition-all">
+      <button type="button" onclick="closeModal()" aria-label="Close modal"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full glass-pill text-babyblue-200 hover:text-white flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <span id="modal-tag" class="text-xs uppercase tracking-widest text-babyblue-300 font-semibold">Envelope</span>
+      <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl text-white font-semibold mt-1 mb-4">Title</h3>
+      <p id="modal-message" class="text-babyblue-100/90 text-sm sm:text-base leading-relaxed"></p>
+      <div class="mt-6 pt-4 border-t border-babyblue-300/20 flex justify-end">
+        <button type="button" onclick="closeModal(); triggerLoveBurst();"
+          class="rounded-full bg-babyblue-300 text-midnight-950 font-semibold px-6 py-2.5 text-sm hover:bg-babyblue-200 transition cursor-pointer">
+          Keep This Close 🤍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // ==========================================
+    // 1. CELESTIAL STARFIELD & FLOATING HEARTS CANVAS
+    // ==========================================
+    const canvas = document.getElementById('celestial-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let stars = [];
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Initialize background twinkling stars
+    function initStars() {
+      stars = [];
+      const count = Math.min(140, Math.floor((width * height) / 9000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 0.4,
+          alpha: Math.random(),
+          speed: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          tint: Math.random() > 0.4 ? '#A7D8F5' : '#FFFFFF'
+        });
+      }
+    }
+    initStars();
+
+    // Spawn celebratory floating hearts & sparkles
+    function spawnCelebration(count = 36) {
+      const symbols = ['✦', '🤍', '🩵', '✨', '👑'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: height + Math.random() * 120,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -(Math.random() * 3.2 + 1.8),
+          size: Math.random() * 16 + 14,
+          alpha: 1,
+          symbol: symbols[Math.floor(Math.random() * symbols.length)],
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateCelestial() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw Twinkling Stars
+      for (const s of stars) {
+        s.alpha += s.speed;
+        if (s.alpha >= 1 || s.alpha <= 0.15) s.speed *= -1;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+        ctx.fillStyle = s.tint;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw Floating Celebration Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.wobble += 0.05;
+        p.x += p.vx + Math.sin(p.wobble) * 0.6;
+        p.y += p.vy;
+        p.alpha -= 0.0065;
+
+        if (p.alpha <= 0 || p.y < -40) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.symbol, p.x, p.y);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCelestial);
+    }
+    animateCelestial();
+
+    // ==========================================
+    // 2. GENTLE WEB AUDIO API MUSIC BOX MELODY
+    // ==========================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyTimer = null;
+
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 987.77, // C5, E5, G5, B5
+      1046.50, 987.77, 783.99, 659.25, // C6, B5, G5, E5
+      587.33, 739.99, 880.00, 987.77, // D5, F#5, A5, B5
+      783.99, 659.25, 587.33, 523.25  // G5, E5, D5, C5
+    ];
+    let noteIndex = 0;
+
+    function playChimeNote(freq) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.65);
+    }
+
+    function toggleMusicBox() {
+      const btnLabel = document.getElementById('music-label');
+      const btnIcon = document.getElementById('music-icon');
+
+      if (!musicPlaying) {
+        musicPlaying = true;
+        btnLabel.textContent = 'Pause Melody';
+        btnIcon.textContent = '♫';
+        playChimeNote(melodyNotes[noteIndex % melodyNotes.length]);
+        noteIndex++;
+        melodyTimer = setInterval(() => {
+          playChimeNote(melodyNotes[noteIndex % melodyNotes.length]);
+          noteIndex++;
+        }, 680);
+        showToast('Music box melody playing ♫');
+      } else {
+        musicPlaying = false;
+        btnLabel.textContent = 'Play Music Box';
+        btnIcon.textContent = '♪';
+        clearInterval(melodyTimer);
+      }
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', toggleMusicBox);
+
+    // ==========================================
+    // 3. TOAST & CELEBRATION HELPERS
+    // ==========================================
+    let toastTimeout;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-4');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    function triggerLoveBurst() {
+      spawnCelebration(42);
+      showToast('Sending a sky full of starlight & love to you! 🩵✨');
+    }
+
+    document.getElementById('open-keepsake-btn').addEventListener('click', () => {
+      spawnCelebration(45);
+      if (!musicPlaying) toggleMusicBox();
+      document.getElementById('royal-portrait').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('send-love-btn').addEventListener('click', triggerLoveBurst);
+
+    // ==========================================
+    // 4. PERSONALIZE / EDIT TEXT MODE
+    // ==========================================
+    let editMode = false;
+    const editToggleBtn = document.getElementById('edit-toggle');
+    const editLabel = document.getElementById('edit-label');
+
+    function setEditState(active) {
+      editMode = active;
+      document.body.classList.toggle('edit-active', editMode);
+      const editableNodes = document.querySelectorAll('[contenteditable]');
+      editableNodes.forEach(node => {
+        node.setAttribute('contenteditable', editMode ? 'true' : 'false');
+      });
+      editLabel.textContent = editMode ? 'Done Editing ✓' : 'Personalize Text';
+      if (editMode) {
+        showToast('Edit mode ON — tap any highlighted text to customize!');
+      } else {
+        showToast('Your custom words are saved on the page! ✦');
+      }
+    }
+
+    editToggleBtn.addEventListener('click', () => setEditState(!editMode));
+
+    function focusNameEdit() {
+      if (!editMode) setEditState(true);
+      const nameBadge = document.getElementById('friend-name-badge');
+      nameBadge.focus();
+      // Select all text inside name badge for quick typing
+      const range = document.createRange();
+      range.selectNodeContents(nameBadge);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    // ==========================================
+    // 5. FOUR MOODS OF A QUEEN & PHOTO UPLOAD
+    // ==========================================
+    const moodsData = [
+      {
+        title: '✦ Frame I · The Grace',
+        caption: 'Top Left: Serene, poised, and radiating pure royal elegance.'
+      },
+      {
+        title: '✦ Frame II · The Joy',
+        caption: 'Top Right: That warm wave and smile that brightens every single day.'
+      },
+      {
+        title: '✦ Frame III · The Poise',
+        caption: 'Bottom Left: Effortless confidence and timeless fairytale charm.'
+      },
+      {
+        title: '✦ Frame IV · The Radiance',
+        caption: 'Bottom Right: Glowing in baby blue—vibrant, playful, and one of one.'
+      }
+    ];
+
+    function selectMood(index) {
+      document.getElementById('mood-title').textContent = moodsData[index].title;
+      document.getElementById('mood-caption').textContent = moodsData[index].caption;
+
+      document.querySelectorAll('.mood-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.remove('border-white/10', 'bg-white/5');
+          btn.classList.add('border-babyblue-300/50', 'bg-babyblue-300/20');
+        } else {
+          btn.classList.add('border-white/10', 'bg-white/5');
+          btn.classList.remove('border-babyblue-300/50', 'bg-babyblue-300/20');
+        }
+      });
+      spawnCelebration(14);
+    }
+
+    // Local image upload preview
+    document.getElementById('photo-upload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('queen-photo').src = ev.target.result;
+        showToast('Royal portrait updated! Looking radiant 👑');
+        spawnCelebration(24);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // 6. WAX-SEALED LETTER UNLOCK
+    // ==========================================
+    document.getElementById('break-seal-btn').addEventListener('click', () => {
+      document.getElementById('envelope-closed').classList.add('hidden');
+      document.getElementById('letter-content').classList.remove('hidden');
+      spawnCelebration(35);
+      showToast('The royal wax seal has been broken 💌');
+    });
+
+    // ==========================================
+    // 7. "OPEN WHEN..." MODAL LOGIC
+    // ==========================================
+    const openWhenData = [
+      {
+        tag: 'Envelope 01 · Open When You Need a Smile',
+        title: 'Remember How Bright You Shine',
+        message: 'Stop whatever you are doing for ten seconds and remember: your laugh is literally my favorite sound, your presence makes every memory 10x better, and somewhere right now I’m grateful that you’re my best friend. Now give me that iconic smile!'
+      },
+      {
+        tag: 'Envelope 02 · Open When You Forget How Amazing You Are',
+        title: 'A Royal Reality Check',
+        message: 'You are kind without trying, graceful under pressure, stunning inside and out, and genuinely irreplaceable. Never shrink yourself or doubt your worth—you wear an invisible crown every single day.'
+      },
+      {
+        tag: 'Envelope 03 · Open When You Miss Me',
+        title: 'Distance Means Nothing to Us',
+        message: 'Even when we aren’t in the same room, you are always in my thoughts and always in my corner. Text me, call me, or send a random meme—I’m always one message away, ready to pick up right where we left off.'
+      },
+      {
+        tag: 'Envelope 04 · Open When You’re Having a Tough Day',
+        title: 'Breathe In Peace, Let Go of the Weight',
+        message: 'Take a deep breath. You don’t have to carry everything alone today. Bad days are temporary clouds, and you are the whole sky. Lean on me whenever things feel heavy—I’ve always got your back.'
+      }
+    ];
+
+    function openWhenModal(idx) {
+      const item = openWhenData[idx];
+      document.getElementById('modal-tag').textContent = item.tag;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-message').textContent = item.message;
+
+      const modal = document.getElementById('open-when-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      spawnCelebration(20);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('open-when-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('open-when-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'open-when-modal') closeModal();
+    });
+
+    // ==========================================
+    // 8. STARLIGHT FRIENDSHIP JAR NOTES
+    // ==========================================
+    const jarNotes = [
+      '“You are the sister my soul chose for itself.”',
+      '“No matter how old we get, we’re still going to laugh at our own jokes first.”',
+      '“You looked straight out of a fairytale in that baby-blue gown—never forget you’re royalty.”',
+      '“Thank you for every late-night talk, every honest advice, and every memory we’ve built.”',
+      '“If friendship were a constellation, ours would be the brightest in the night sky.”',
+      '“Reminder: You deserve the kind of love and loyalty you so effortlessly give to others.”',
+      '“Best friend status: Permanent. Non-negotiable. Written in the stars.”'
+    ];
+    let lastNoteIdx = -1;
+
+    document.getElementById('pull-note-btn').addEventListener('click', () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * jarNotes.length);
+      } while (idx === lastNoteIdx && jarNotes.length > 1);
+      lastNoteIdx = idx;
+
+      const noteBox = document.getElementById('jar-note-box');
+      const noteText = document.getElementById('jar-note-text');
+
+      noteBox.classList.add('scale-95', 'opacity-60');
+      setTimeout(() => {
+        noteText.textContent = jarNotes[idx];
+        noteBox.classList.remove('scale-95', 'opacity-60');
+        spawnCelebration(18);
+      }, 220);
+    });
+
+    // ==========================================
+    // 9. SCROLL REVEAL OBSERVER
+    // ==========================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
